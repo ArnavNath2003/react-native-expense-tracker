@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "Kharcha",
+    "slug": "react-native-expense-tracker",
+    "version": "1.0.0",
+    "description": "An offline-first personal expense tracker. A demo project: all data stays on the device.",
+    "githubUrl": "https://github.com/ArnavNath2003/react-native-expense-tracker",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#17695A",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png",
+      "name": "Kharcha",
+      "lang": "en"
+    },
+    "experiments": {
+      "baseUrl": "/react-native-expense-tracker"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#F5F2EC",
+          "dark": {
+            "image": "./assets/splash-icon-dark.png",
+            "backgroundColor": "#111418"
+          }
+        }
+      ]
+    ]
+  }
+}

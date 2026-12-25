@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kharcha icon</title>
+    <!--
+      The drawing behind the PNG files in this folder. Open this page in a browser with a square
+      window and save a screenshot of it:
+        ?v=icon          1024 x 1024  icon.png (and 48 x 48 for favicon.png)
+        ?v=foreground     512 x 512   android-icon-foreground.png
+        ?v=splash-light  1024 x 1024  splash-icon.png
+        ?v=splash-dark   1024 x 1024  splash-icon-dark.png
+    -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      svg {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <svg id="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"></svg>
+    <script>
+      // variant: icon | foreground | splash-light | splash-dark
+      const variant = new URLSearchParams(location.search).get('v') || 'icon';
+      const green = '#17695A';
+      const motif = `
+    <rect x="252" y="200" width="392" height="500" rx="60" fill="#F5F2EC"/>
+    <rect x="318" y="292" width="190" height="40" rx="20" fill="${green}"/>
+    <rect x="318" y="392" width="262" height="30" rx="15" fill="#CBDDD6"/>
+    <rect x="318" y="464" width="214" height="30" rx="15" fill="#CBDDD6"/>
+    <rect x="318" y="536" width="136" height="30" rx="15" fill="#CBDDD6"/>
+    <circle cx="652" cy="652" r="196" fill="${green}"/>
+    <circle cx="652" cy="652" r="170" fill="#F4B740"/>
+    <path transform="translate(652 652) scale(7.6) translate(-100 -73)"
+      d="M92 62h16M92 69h16M95 62c9 0 9 12 0 12l10 10"
+      stroke="${green}" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+      const art = document.getElementById('art');
+      const page = { 'splash-light': '#F5F2EC', 'splash-dark': '#111418' }[variant];
+      if (page) {
+        // The splash shows the icon as a rounded tile on the splash background colour.
+        document.body.style.background = page;
+        art.innerHTML = `<rect width="1024" height="1024" fill="${page}"/>
+      <g transform="translate(112 112) scale(0.78125)">
+        <rect width="1024" height="1024" rx="230" fill="${green}"/><g transform="translate(512 512) scale(1.06) translate(-550 -524)">${motif}</g></g>`;
+      } else if (variant === 'foreground') {
+        // Android crops adaptive icons to a shape inside the middle 61 %; the motif stays inside it.
+        art.innerHTML = `<rect width="1024" height="1024" fill="${green}"/>
+      <g transform="translate(512 512) scale(0.68) translate(-550 -524)">${motif}</g>`;
+      } else {
+        art.innerHTML = `<rect width="1024" height="1024" fill="${green}"/>
+      <g transform="translate(512 512) scale(1.14) translate(-550 -524)">${motif}</g>`;
+      }
+      const size = Math.min(innerWidth, innerHeight);
+      art.setAttribute('width', size);
+      art.setAttribute('height', size);
+    </script>
+  </body>
+</html>

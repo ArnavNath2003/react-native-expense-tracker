@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Kharcha is an offline-first personal expense tracker. This is a demo: everything you enter stays in this browser."
+    />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F2EC" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111418" />
+    <title>%WEB_TITLE%</title>
+    <style>
+      /* React Native for Web needs a full-height root; the app scrolls inside its own views. */
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        background-color: #e8e4da;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background-color: #0a0c0f;
+        }
+      }
+      #root {
+        display: flex;
+        flex: 1;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>Kharcha needs JavaScript to run.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
